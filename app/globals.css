@@ -206,3 +206,10 @@ details > summary::-webkit-details-marker {
     animation: none !important;
   }
 }
+
+.hero-grid-soft {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 24px 24px;
+}

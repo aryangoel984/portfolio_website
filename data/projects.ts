@@ -3,8 +3,13 @@ export interface Metric {
   label: string;
 }
 
+export type Preview =
+  | { kind: "image"; src: string; alt: string }
+  | { kind: "terminal"; title: string; command: string; lines: [string, string][] };
+
 export interface Project {
   name: string;
+  preview: Preview;
   tagline: string;
   date: string;
   metrics: Metric[];
@@ -26,6 +31,11 @@ export interface MoreProject {
 export const projects: Project[] = [
   {
     name: "Agentic Real-Time DAST",
+    preview: {
+      kind: "image",
+      src: "/images/dast-preview.webp",
+      alt: "Security Command Center showing verified critical findings for price tampering and duplicate refunds",
+    },
     tagline:
       "An AI security tester that attacks a B2B travel platform's APIs after every deploy.",
     date: "Nov 2026",
@@ -44,6 +54,11 @@ export const projects: Project[] = [
   },
   {
     name: "CareerSim",
+    preview: {
+      kind: "image",
+      src: "/images/careersim-preview.png",
+      alt: "CareerSim AI landing page with a simulated engineering mission",
+    },
     tagline:
       "A full-stack AI career simulator where LLM personas assign, review and grade real engineering work.",
     date: "Jun 2026",
@@ -63,6 +78,19 @@ export const projects: Project[] = [
   },
   {
     name: "Mule Account Detection",
+    preview: {
+      kind: "terminal",
+      title: "mule-detection — train",
+      command: "python train.py --ensemble lgbm,xgb,cat --cv 10",
+      lines: [
+        ["data", "400M+ transactions · chunked, vectorized"],
+        ["features", "70+ behavioural signals"],
+        ["runtime", "12h+ → 40m"],
+        ["cv", "10-fold stratified"],
+        ["ablation", "rules → percentile signals  +0.069 F1"],
+        ["result", "AUC-ROC 0.996 · F1 0.833"],
+      ],
+    },
     tagline:
       "A mule-account detector over 400M+ bank transactions. Top 12 nationally at RBIH × IIT Delhi.",
     date: "Apr 2026",
@@ -81,6 +109,11 @@ export const projects: Project[] = [
   },
   {
     name: "GovInsight AI",
+    preview: {
+      kind: "image",
+      src: "/images/govinsight-preview.webp",
+      alt: "GovInsight AI dashboard of Aadhaar enrolment and biometric backlog by district",
+    },
     tagline:
       "A government analytics platform that surfaces child biometric backlogs and migration pressure from Aadhaar data.",
     date: "Jan 2026",
