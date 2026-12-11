@@ -1,143 +1,146 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { sections } from "@/data/nav";
 import { siteConfig } from "@/data/siteConfig";
+import { SearchIcon } from "@/components/Icons";
 
-const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/projects", label: "Projects" },
-  { href: "/experience", label: "Experience" },
-  { href: "/achievements", label: "Achievements" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
-];
+export function openCommandPalette() {
+  window.dispatchEvent(new Event("open-command-palette"));
+}
 
 export default function Navbar() {
-  const pathname = usePathname();
+  const [active, setActive] = useState<string>("");
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const els = sections
+      .map((s) => document.getElementById(s.id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        }
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    els.forEach((el) => observer.observe(el));
+
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8);
+      if (window.scrollY < 200) setActive("");
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/80 bg-background/80 backdrop-blur-md">
-      <nav className="container-site flex h-16 items-center justify-between lg:h-[4.25rem]">
-        <Link
-          href="/"
-          className="group flex items-center gap-2 font-display text-2xl font-semibold tracking-tight text-foreground"
+    <header
+      className={`sticky top-0 z-50 border-b transition-colors duration-300 ${
+        scrolled || open
+          ? "border-border bg-background/80 backdrop-blur-md"
+          : "border-transparent bg-transparent"
+      }`}
+    >
+      <nav className="container-site flex h-16 items-center justify-between">
+        <a
+          href="#top"
           onClick={() => setOpen(false)}
+          className="font-mono text-sm font-medium text-foreground"
         >
-          <span className="font-mono text-accent transition-colors group-hover:text-accent-hover">
-            &lt;/&gt;
-          </span>
-          <span>{siteConfig.name}</span>
-        </Link>
+          <span className="text-accent">~/</span>aryan-goel
+          <span className="animate-caret text-accent">_</span>
+        </a>
 
-        <button
-          type="button"
-          className="relative inline-flex h-10 w-10 items-center justify-center text-foreground lg:hidden"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          onClick={() => setOpen((prev) => !prev)}
-        >
-          <span
-            className={`absolute h-[1.5px] w-5 rounded-full bg-current transition-all duration-300 ${
-              open ? "rotate-45" : "-translate-y-[5px]"
-            }`}
-          />
-          <span
-            className={`absolute h-[1.5px] w-5 rounded-full bg-current transition-all duration-300 ${
-              open ? "opacity-0" : "opacity-100"
-            }`}
-          />
-          <span
-            className={`absolute h-[1.5px] w-5 rounded-full bg-current transition-all duration-300 ${
-              open ? "-rotate-45" : "translate-y-[5px]"
-            }`}
-          />
-        </button>
-
-        <div className="hidden items-center gap-7 lg:flex">
-          {navLinks.map((link) => {
-            const active =
-              link.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(link.href);
-
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`group relative pb-0.5 text-sm font-medium tracking-wide transition-colors ${
-                  active
-                    ? "text-accent"
-                    : "text-muted hover:text-foreground"
-                }`}
-              >
-                {link.label}
-                <span
-                  className={`absolute inset-x-0 -bottom-1 h-px origin-left bg-accent transition-transform duration-300 ${
-                    active
-                      ? "scale-x-100"
-                      : "scale-x-0 group-hover:scale-x-100 group-hover:bg-border-hover"
-                  }`}
-                />
-              </Link>
-            );
-          })}
+        <div className="hidden items-center gap-1 md:flex">
+          {sections.map((s) => (
+            <a
+              key={s.id}
+              href={`#${s.id}`}
+              className={`rounded-md px-3 py-1.5 text-sm transition-colors ${
+                active === s.id
+                  ? "text-foreground"
+                  : "text-muted hover:text-foreground"
+              }`}
+            >
+              {s.label}
+            </a>
+          ))}
+          <button
+            type="button"
+            onClick={openCommandPalette}
+            className="ml-2 inline-flex items-center gap-2 rounded-md border border-border bg-surface px-2.5 py-1.5 font-mono text-xs text-muted transition-colors hover:border-border-hover hover:text-foreground"
+            aria-label="Open command palette"
+          >
+            <SearchIcon className="h-3.5 w-3.5" />
+            <kbd className="font-mono">⌘K</kbd>
+          </button>
           <a
             href={siteConfig.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-1 inline-flex items-center rounded-sm border border-accent bg-accent px-3.5 py-1.5 text-sm font-semibold tracking-wide text-background transition-colors hover:bg-accent-hover"
+            className="ml-2 rounded-md bg-foreground px-3 py-1.5 text-sm font-medium text-background transition-opacity hover:opacity-85"
           >
             Resume
           </a>
         </div>
+
+        <div className="flex items-center gap-2 md:hidden">
+          <button
+            type="button"
+            onClick={openCommandPalette}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border text-muted"
+            aria-label="Open command palette"
+          >
+            <SearchIcon />
+          </button>
+          <button
+            type="button"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border font-mono text-sm text-foreground"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? "×" : "≡"}
+          </button>
+        </div>
       </nav>
 
-      <div
-        className={`grid overflow-hidden border-border bg-card/95 backdrop-blur-md transition-[grid-template-rows,border-color] duration-300 ease-out lg:hidden ${
-          open ? "grid-rows-[1fr] border-t" : "grid-rows-[0fr] border-t-0"
-        }`}
-      >
-        <div className="min-h-0">
-          <div className="container-site flex flex-col gap-1 py-4">
-            {navLinks.map((link) => {
-              const active =
-                link.href === "/"
-                  ? pathname === "/"
-                  : pathname.startsWith(link.href);
-
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  className={`flex items-center gap-2 px-1 py-2.5 text-base font-medium transition-colors ${
-                    active ? "text-accent" : "text-muted hover:text-foreground"
-                  }`}
-                >
-                  <span
-                    className={`h-1 w-1 rounded-full bg-accent transition-opacity ${
-                      active ? "opacity-100" : "opacity-0"
-                    }`}
-                  />
-                  {link.label}
-                </Link>
-              );
-            })}
+      {open && (
+        <div className="border-t border-border md:hidden">
+          <div className="container-site flex flex-col py-3">
+            {sections.map((s, i) => (
+              <a
+                key={s.id}
+                href={`#${s.id}`}
+                onClick={() => setOpen(false)}
+                className="flex items-center gap-3 py-2.5 text-sm text-muted hover:text-foreground"
+              >
+                <span className="font-mono text-xs text-accent">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                {s.label}
+              </a>
+            ))}
             <a
               href={siteConfig.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 inline-flex items-center justify-center rounded-sm bg-accent px-4 py-2.5 text-sm font-semibold text-background"
-              onClick={() => setOpen(false)}
+              className="mt-2 rounded-md bg-foreground px-3 py-2 text-center text-sm font-medium text-background"
             >
               Resume
             </a>
           </div>
         </div>
-      </div>
+      )}
     </header>
   );
 }

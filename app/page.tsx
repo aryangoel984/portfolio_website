@@ -1,50 +1,42 @@
-import type { Metadata } from "next";
-import Link from "next/link";
+import Image from "next/image";
 import Hero from "@/components/Hero";
-import FeaturedProjectCard from "@/components/FeaturedProjectCard";
-import ExperienceItem from "@/components/ExperienceItem";
 import Reveal from "@/components/Reveal";
-import Magnetic from "@/components/Magnetic";
-import { featuredProjects } from "@/data/projects";
+import SectionHeading from "@/components/SectionHeading";
+import ExperienceItem from "@/components/ExperienceItem";
+import ProjectCard from "@/components/ProjectCard";
+import MoreProjects from "@/components/MoreProjects";
+import AchievementRow from "@/components/AchievementRow";
+import SkillsSection from "@/components/SkillsSection";
+import CopyButton from "@/components/CopyButton";
+import { ArrowUpRight, GithubIcon, LinkedinIcon, CodeIcon, FileIcon } from "@/components/Icons";
 import { experience } from "@/data/experience";
+import { projects } from "@/data/projects";
+import { achievements } from "@/data/achievements";
+import { education } from "@/data/education";
 import { siteConfig } from "@/data/siteConfig";
 
-export const metadata: Metadata = {
-  title: "Home",
-  description: siteConfig.intro,
-};
+const contactLinks = [
+  { href: siteConfig.github, label: "GitHub", Icon: GithubIcon },
+  { href: siteConfig.linkedin, label: "LinkedIn", Icon: LinkedinIcon },
+  { href: siteConfig.leetcode, label: "LeetCode", Icon: CodeIcon },
+  { href: siteConfig.codolio, label: "Codolio", Icon: CodeIcon },
+  { href: siteConfig.resumeUrl, label: "Resume", Icon: FileIcon },
+];
 
 export default function HomePage() {
   return (
     <>
       <Hero />
 
-      {/* ── EXPERIENCE ───────────────────────────────────────── */}
-      <section className="section-pad border-b border-border">
+      {/* ── Experience ── */}
+      <section id="experience" className="section border-b border-border">
         <div className="container-site">
           <Reveal>
-            <div className="mb-14 flex flex-col gap-5 border-b border-border pb-8 sm:flex-row sm:items-end sm:justify-between">
-              <div className="max-w-2xl">
-                <p className="page-eyebrow">Work Experience</p>
-                <h2 className="mt-3 font-display text-4xl font-semibold tracking-tight text-foreground [text-wrap:balance] sm:text-5xl">
-                  Where I have built
-                </h2>
-                <p className="mt-3 text-lg leading-relaxed text-muted [text-wrap:pretty]">
-                  Production work on LLM systems, retrieval pipelines, and real-time backend architecture.
-                </p>
-              </div>
-              <Link
-                href="/experience"
-                className="shrink-0 text-sm font-semibold text-accent transition-colors hover:text-accent-hover"
-              >
-                Full experience
-              </Link>
-            </div>
+            <SectionHeading index="01" label="experience" title="Where I've shipped" />
           </Reveal>
-
-          <div className="max-w-4xl space-y-6">
+          <div className="space-y-12">
             {experience.map((item) => (
-              <Reveal key={`${item.company}-${item.role}`}>
+              <Reveal key={item.company}>
                 <ExperienceItem item={item} />
               </Reveal>
             ))}
@@ -52,79 +44,134 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── PROJECTS ─────────────────────────────────────────── */}
-      <section className="section-pad">
+      {/* ── Projects ── */}
+      <section id="projects" className="section border-b border-border">
         <div className="container-site">
           <Reveal>
-            <div className="mb-14 flex flex-col gap-5 border-b border-border pb-8 sm:flex-row sm:items-end sm:justify-between">
-              <div className="max-w-2xl">
-                <p className="page-eyebrow">Selected Work</p>
-                <h2 className="mt-3 font-display text-4xl font-semibold tracking-tight text-foreground [text-wrap:balance] sm:text-5xl">
-                  Projects that show how I build
-                </h2>
-                <p className="mt-3 text-lg leading-relaxed text-muted [text-wrap:pretty]">
-                  Full-stack and AI systems with live demos, from multi-agent simulators to real-time fraud detection.
-                </p>
-              </div>
-              <Link
-                href="/projects"
-                className="shrink-0 text-sm font-semibold text-accent transition-colors hover:text-accent-hover"
-              >
-                All projects
-              </Link>
-            </div>
+            <SectionHeading index="02" label="projects" title="Things I've built" />
           </Reveal>
-
-          <div className="space-y-20 lg:space-y-28">
-            {featuredProjects.map((project, index) => (
-              <Reveal key={project.name}>
-                <FeaturedProjectCard
-                  project={project}
-                  reverse={index % 2 === 1}
-                  index={index + 1}
-                />
+          <div className="grid gap-4 md:grid-cols-2">
+            {projects.map((p, i) => (
+              <Reveal key={p.name}>
+                <ProjectCard project={p} index={i + 1} />
               </Reveal>
             ))}
           </div>
+          <Reveal>
+            <MoreProjects />
+          </Reveal>
         </div>
       </section>
 
-      {/* ── CTA ──────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden border-t border-border bg-background-alt">
-        <div
-          className="dot-grid pointer-events-none absolute inset-0 opacity-20"
-          aria-hidden="true"
-        />
-        <div className="container-site section-pad relative">
+      {/* ── Achievements ── */}
+      <section id="achievements" className="section border-b border-border">
+        <div className="container-site">
           <Reveal>
-            <div className="mx-auto max-w-3xl text-center">
-              <p className="page-eyebrow justify-center">Let&apos;s build something</p>
-              <h2 className="gradient-text mt-3 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
-                Open to Software Engineer roles
-              </h2>
-              <p className="mt-4 text-lg leading-relaxed text-muted [text-wrap:pretty]">
-                SDE and Full-Stack positions, with interest in AI-ML adjacent work.
-                Based in Delhi, open to remote and hybrid opportunities.
-              </p>
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-                <Magnetic>
-                  <Link
-                    href="/contact"
-                    className="magnetic inline-flex items-center justify-center gap-2 rounded-sm bg-accent px-6 py-3 text-sm font-semibold text-background transition-all duration-200 hover:bg-accent-hover hover:shadow-lg hover:shadow-accent/25"
-                  >
-                    Get in Touch
-                    <span aria-hidden="true">→</span>
-                  </Link>
-                </Magnetic>
+            <SectionHeading index="03" label="achievements" title="Wins & rankings" />
+          </Reveal>
+          <Reveal>
+            <div className="divide-y divide-border border-y border-border">
+              {achievements.map((a) => (
+                <AchievementRow key={a.title} item={a} />
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ── Stack ── */}
+      <section id="stack" className="section border-b border-border">
+        <div className="container-site">
+          <Reveal>
+            <SectionHeading index="04" label="stack" title="Tools I work with" />
+          </Reveal>
+          <Reveal>
+            <SkillsSection />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ── About ── */}
+      <section id="about" className="section border-b border-border">
+        <div className="container-site">
+          <Reveal>
+            <SectionHeading index="05" label="about" title="A bit about me" />
+          </Reveal>
+          <Reveal>
+            <div className="grid gap-10 md:grid-cols-[14rem_1fr] md:gap-12">
+              <div className="relative aspect-[4/5] w-full max-w-[14rem] overflow-hidden rounded-xl border border-border">
+                <Image
+                  src={siteConfig.headshot}
+                  alt={`Portrait of ${siteConfig.name}`}
+                  fill
+                  sizes="224px"
+                  className="object-cover grayscale transition duration-500 hover:grayscale-0"
+                />
+              </div>
+              <div>
+                <div className="space-y-4 text-[0.95rem] leading-relaxed text-muted">
+                  {siteConfig.bio.map((p) => (
+                    <p key={p.slice(0, 32)}>{p}</p>
+                  ))}
+                </div>
+                <p className="mb-3 mt-8 font-mono text-xs text-muted">{"// education"}</p>
+                <ul className="divide-y divide-border border-y border-border">
+                  {education.map((e) => (
+                    <li
+                      key={e.degree}
+                      className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-0.5 py-3 text-sm sm:grid-cols-[1fr_auto_5rem]"
+                    >
+                      <span>
+                        <span className="text-foreground">{e.degree}</span>
+                        <span className="block text-xs text-muted">{e.institution}</span>
+                      </span>
+                      <span className="font-mono text-foreground">{e.score}</span>
+                      <span className="hidden text-right font-mono text-xs text-muted-2 sm:block">
+                        {e.duration}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ── Contact ── */}
+      <section id="contact" className="section">
+        <div className="container-site">
+          <Reveal>
+            <SectionHeading index="06" label="contact" title="Let's build something" />
+          </Reveal>
+          <Reveal>
+            <p className="max-w-xl text-lg text-muted">
+              Open to SDE and full-stack roles, especially work involving AI systems.
+              Based in {siteConfig.location}, happy to work remote or hybrid.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href={`mailto:${siteConfig.email}`}
+                className="font-mono text-xl text-foreground underline decoration-border underline-offset-8 transition-colors hover:decoration-accent sm:text-2xl"
+              >
+                {siteConfig.email}
+              </a>
+              <CopyButton value={siteConfig.email} />
+            </div>
+            <div className="mt-10 flex flex-wrap gap-2">
+              {contactLinks.map(({ href, label, Icon }) => (
                 <a
-                  href={siteConfig.resumeUrl}
+                  key={label}
+                  href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center text-sm font-semibold text-accent transition-colors hover:text-accent-hover"
+                  className="group inline-flex items-center gap-2 rounded-md border border-border bg-surface px-3.5 py-2 text-sm text-muted transition-colors hover:border-border-hover hover:text-foreground"
                 >
-                  View Resume
+                  <Icon className="h-4 w-4" />
+                  {label}
+                  <ArrowUpRight className="h-3 w-3 opacity-50 transition-opacity group-hover:opacity-100" />
                 </a>
-              </div>
+              ))}
             </div>
           </Reveal>
         </div>

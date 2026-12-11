@@ -1,37 +1,25 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Sora, JetBrains_Mono } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import CursorGlow from "@/components/CursorGlow";
 import ScrollProgress from "@/components/ScrollProgress";
-import BackToTop from "@/components/BackToTop";
+import CommandPalette from "@/components/CommandPalette";
 import { siteConfig } from "@/data/siteConfig";
 import "./globals.css";
 
-const sans = Plus_Jakarta_Sans({
-  variable: "--font-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
+const sans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
-const display = Sora({
-  variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-});
-
-const mono = JetBrains_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-});
+const title = `${siteConfig.name} | ${siteConfig.role}`;
 
 export const metadata: Metadata = {
-  title: {
-    default: `${siteConfig.name} | Software Engineer`,
-    template: `%s | ${siteConfig.name}`,
-  },
+  title,
   description: siteConfig.tagline,
+  openGraph: {
+    title,
+    description: siteConfig.tagline,
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -40,17 +28,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${sans.variable} ${display.variable} ${mono.variable} h-full antialiased`}
-    >
+    <html lang="en" className={`${sans.variable} ${mono.variable} h-full`}>
       <body className="flex min-h-full flex-col bg-background font-sans">
-        <CursorGlow />
         <ScrollProgress />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
-        <BackToTop />
+        <CommandPalette />
       </body>
     </html>
   );

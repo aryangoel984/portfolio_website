@@ -1,114 +1,45 @@
-"use client";
-
-import { useState } from "react";
-import { skills } from "@/data/skills";
-import TiltCard from "@/components/TiltCard";
-
-type CategoryKey = keyof typeof skills;
-
-const categories: {
-  key: CategoryKey;
-  label: string;
-  tagClass: string;
-}[] = [
-  {
-    key: "languages",
-    label: "Languages",
-    tagClass:
-      "border-sky-500/25 bg-sky-500/10 text-sky-300 hover:border-sky-400/50 hover:bg-sky-500/15",
-  },
-  {
-    key: "frameworks",
-    label: "Frameworks",
-    tagClass:
-      "border-violet-500/25 bg-violet-500/10 text-violet-300 hover:border-violet-400/50 hover:bg-violet-500/15",
-  },
-  {
-    key: "databases",
-    label: "Databases",
-    tagClass:
-      "border-emerald-500/25 bg-emerald-500/10 text-emerald-300 hover:border-emerald-400/50 hover:bg-emerald-500/15",
-  },
-  {
-    key: "tools",
-    label: "Tools and Cloud",
-    tagClass:
-      "border-orange-500/25 bg-orange-500/10 text-orange-300 hover:border-orange-400/50 hover:bg-orange-500/15",
-  },
-  {
-    key: "coreSubjects",
-    label: "Core CS",
-    tagClass:
-      "border-accent/25 bg-accent-soft text-accent hover:border-accent/50 hover:bg-accent-soft",
-  },
-];
+import { skillGroups, codingStats } from "@/data/skills";
+import { siteConfig } from "@/data/siteConfig";
+import { ArrowUpRight } from "@/components/Icons";
 
 export default function SkillsSection() {
-  const [active, setActive] = useState<CategoryKey | "all">("all");
-
-  const visible =
-    active === "all"
-      ? categories
-      : categories.filter((c) => c.key === active);
-
   return (
-    <div>
-      {/* Filter pills */}
-      <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter skills by category">
-        <button
-          onClick={() => setActive("all")}
-          className={`rounded-full border px-4 py-1.5 text-xs font-semibold tracking-wide transition-all duration-150 ${
-            active === "all"
-              ? "border-accent bg-accent text-background shadow-sm shadow-accent/30"
-              : "border-border bg-card text-muted hover:border-accent/40 hover:text-foreground"
-          }`}
-        >
-          All
-        </button>
-        {categories.map((cat) => (
-          <button
-            key={cat.key}
-            onClick={() => setActive(active === cat.key ? "all" : cat.key)}
-            className={`rounded-full border px-4 py-1.5 text-xs font-semibold tracking-wide transition-all duration-150 ${
-              active === cat.key
-                ? "border-accent bg-accent text-background shadow-sm shadow-accent/30"
-                : "border-border bg-card text-muted hover:border-accent/40 hover:text-foreground"
-            }`}
+    <div className="card overflow-hidden">
+      <div className="divide-y divide-border">
+        {skillGroups.map((g) => (
+          <div
+            key={g.label}
+            className="grid gap-3 px-5 py-4 sm:grid-cols-[10rem_1fr] sm:items-center sm:px-6"
           >
-            {cat.label}
-          </button>
-        ))}
-      </div>
-
-      {/* Skill groups */}
-      <div className="space-y-5">
-        {visible.map((cat) => (
-          <TiltCard
-            key={cat.key}
-            max={1.5}
-            className="rounded-xl border border-border bg-card p-5 sm:p-6"
-          >
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-accent">
-              {cat.label}
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {skills[cat.key].map((skill) => (
-                <span
-                  key={skill}
-                  className={`skill-tag inline-flex items-center rounded-md border px-3 py-1.5 text-sm font-medium ${cat.tagClass}`}
-                >
-                  {skill}
+            <p className="font-mono text-xs text-muted">{`// ${g.label}`}</p>
+            <div className="flex flex-wrap gap-1.5">
+              {g.items.map((s) => (
+                <span key={s} className="chip">
+                  {s}
                 </span>
               ))}
             </div>
-          </TiltCard>
+          </div>
         ))}
+        <div className="grid gap-3 px-5 py-4 sm:grid-cols-[10rem_1fr] sm:items-center sm:px-6">
+          <p className="font-mono text-xs text-muted">{"// problem solving"}</p>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+            {codingStats.map((s) => (
+              <span key={s.label} className="text-muted">
+                <span className="font-mono text-foreground">{s.value}</span> {s.label}
+              </span>
+            ))}
+            <a
+              href={siteConfig.codolio}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-mono text-xs text-accent hover:text-accent-hover"
+            >
+              coding profile <ArrowUpRight className="h-3 w-3" />
+            </a>
+          </div>
+        </div>
       </div>
-
-      {/* Gamified note */}
-      <p className="mt-6 text-xs text-muted/70">
-        Click a category pill above to filter. Hover tags to highlight.
-      </p>
     </div>
   );
 }

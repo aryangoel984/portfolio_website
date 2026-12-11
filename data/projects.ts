@@ -1,100 +1,123 @@
-export interface FeaturedProject {
-  name: string;
-  description: string;
-  highlights: string[];
-  techStack: string[];
-  screenshot: string;
-  liveUrl: string;
-  githubUrl: string;
+export interface Metric {
+  value: string;
+  label: string;
 }
 
-export interface OtherProject {
+export interface Project {
   name: string;
-  description: string;
-  highlights?: string[];
-  techStack: string[];
+  tagline: string;
+  date: string;
+  metrics: Metric[];
+  /** Wrap key phrases in **double asterisks** to highlight them. */
+  bullets: string[];
+  stack: string[];
   githubUrl: string;
+  liveUrl?: string;
 }
 
-export const featuredProjects: FeaturedProject[] = [
+export interface MoreProject {
+  name: string;
+  tagline: string;
+  stack: string[];
+  githubUrl: string;
+  liveUrl?: string;
+}
+
+export const projects: Project[] = [
   {
-    name: "CareerSim AI",
-    description:
-      "AI-powered employment simulator where students complete real-world missions evaluated by AI agents, mirroring real companies, real managers, and real assignments.",
-    highlights: [
-      "Multi-agent system with 4 role-grounded personas and real-time streaming via FastAPI + Groq",
-      "GitHub-integrated code review pipeline with automated parsing, base64 decoding, and token-budget management",
-      "JWT-secured multi-tenant auth on Supabase with RLS and persistent skill tracking across sessions",
+    name: "Agentic Real-Time DAST",
+    tagline:
+      "An AI security tester that attacks a B2B travel platform's APIs after every deploy.",
+    date: "Nov 2026",
+    metrics: [
+      { value: "5/5", label: "planted flaws found" },
+      { value: "0", label: "false positives" },
+      { value: "50s", label: "to first finding" },
     ],
-    techStack: ["Next.js", "FastAPI", "Supabase", "Groq", "PostgreSQL"],
-    screenshot: "/images/careersim-preview.png",
-    liveUrl: "https://career-sim-v2.vercel.app/",
+    bullets: [
+      "**10-stage LangGraph multi-agent pipeline**: crawls as each user role with Playwright, flags **zombie and shadow endpoints** from 30 days of traffic logs, and plans attacks with a guardrailed LLM.",
+      "Catches cross-tenant booking reads, double refunds and price tampering.",
+      "Safe on live systems: a single gateway enforces scope, test accounts, human approval and a **5 req/s cap**, and every hit is re-proven on fresh data.",
+    ],
+    stack: ["Python", "LangGraph", "FastAPI", "Playwright", "Groq", "Next.js", "SQLAlchemy"],
+    githubUrl: "https://github.com/aryangoel984/Agentic_Real_Time_DAST",
+  },
+  {
+    name: "CareerSim",
+    tagline:
+      "A full-stack AI career simulator where LLM personas assign, review and grade real engineering work.",
+    date: "Jun 2026",
+    metrics: [
+      { value: "17", label: "REST endpoints" },
+      { value: "4", label: "LLM personas" },
+      { value: "160K", label: "char context budget" },
+    ],
+    bullets: [
+      "**Supabase JWT auth** with server-side validation and silent token refresh, plus 4 role-prompted personas **streaming over chunked HTTP**.",
+      "**GitHub review pipeline** that fits a repo into a 160K-character context and returns a schema-validated review that feeds skills and reports.",
+      "Hardened LLM output: **brace-matching JSON extraction**, truncation repair, Pydantic validation and split-tag stream filtering.",
+    ],
+    stack: ["Next.js", "FastAPI", "Supabase", "Groq", "PostgreSQL"],
     githubUrl: "https://github.com/aryangoel984/Career-Sim_v2",
+    liveUrl: "https://career-sim-v2.vercel.app/",
   },
   {
-    name: "FraudGuard",
-    description:
-      "Real-time fraud detection platform with an admin dashboard for monitoring and API testing. Awarded 2nd place at Execute 4.0 Hackathon.",
-    highlights: [
-      "Hybrid detection engine combining rules with Random Forest and Logistic Regression: 97.1% accuracy, 0.82 F1-score",
-      "PostgreSQL + Prisma ORM for efficient data handling with under 300ms prediction latency",
-      "Admin dashboard for live monitoring, rule configuration, and API sandbox testing",
+    name: "Mule Account Detection",
+    tagline:
+      "A mule-account detector over 400M+ bank transactions. Top 12 nationally at RBIH × IIT Delhi.",
+    date: "Apr 2026",
+    metrics: [
+      { value: "0.996", label: "AUC-ROC" },
+      { value: "400M+", label: "transactions" },
+      { value: "12h→40m", label: "runtime" },
     ],
-    techStack: ["Next.js", "Node.js", "FastAPI", "PostgreSQL", "scikit-learn"],
-    screenshot: "/images/fraudguard-preview.png",
-    liveUrl: "https://fraudguard-pearl.vercel.app/",
-    githubUrl: "https://github.com/aryangoel984/fraudguard",
+    bullets: [
+      "Vectorized, chunked aggregations cut feature runtime from **12+ hours to 40 minutes**.",
+      "**70+ behavioural features** feeding a LightGBM + XGBoost + CatBoost ensemble with 10-fold stratified CV: **F1 0.833** on the private leaderboard.",
+      "Replaced 7 hand-written rules with continuous percentile signals (**+0.069 F1**) and pruned noisy labels via out-of-fold screening.",
+    ],
+    stack: ["Python", "LightGBM", "XGBoost", "CatBoost", "Pandas", "scikit-learn"],
+    githubUrl: "https://github.com/aryangoel984/AML_Mule-Detection-System",
   },
   {
-    name: "MegaMart",
-    description:
-      "AI-powered e-commerce platform with authentication, semantic search, cart, checkout, and order history.",
-    highlights: [
-      "Semantic search and recommendations using Hugging Face all-MiniLM-L6-v2 embeddings with cosine similarity on pgvector",
-      "Groq-powered shopping assistant with function calling for search, cart, and checkout, including fallback handling",
-      "End-to-end commerce flow: auth, catalog browsing, cart management, checkout, and order history",
+    name: "GovInsight AI",
+    tagline:
+      "A government analytics platform that surfaces child biometric backlogs and migration pressure from Aadhaar data.",
+    date: "Jan 2026",
+    metrics: [
+      { value: "4.9M", label: "records analyzed" },
+      { value: "4", label: "SQL agents" },
+      { value: "5×", label: "self-correction" },
     ],
-    techStack: ["Next.js", "TypeScript", "Node.js", "FastAPI", "PostgreSQL"],
-    screenshot: "/images/megamart-preview.png",
-    liveUrl: "https://mega-mart-one.vercel.app/",
-    githubUrl: "https://github.com/aryangoel984/MegaMart",
+    bullets: [
+      "Pandas ingestion pipeline with cleaning, **chunked bulk loads** and **PostgreSQL materialized views** for fast dashboard queries.",
+      "**4-agent text-to-SQL chatbot** that feeds SQL errors back and retries up to 5 times.",
+      "District-level dashboards plus a **van-allocation simulator** for service planning.",
+    ],
+    stack: ["Next.js", "FastAPI", "PostgreSQL (Neon)", "LangChain", "Groq"],
+    githubUrl: "https://github.com/aryangoel984/GovInsightAI",
   },
 ];
 
-export const otherProjects: OtherProject[] = [
+export const moreProjects: MoreProject[] = [
   {
-    name: "AML Mule Detection System",
-    description:
-      "Anti-money laundering mule account detection system built for the RBIH National Fraud Prevention Challenge.",
-    highlights: [
-      "Engineered 70+ behavioural features and a vectorised pipeline, cutting compute time from 12+ hours to 40 minutes.",
-      "LightGBM + XGBoost + CatBoost ensemble achieved AUC-ROC 0.996 on the holdout set.",
-      "Finished Top 12 of 600+ teams at the National Fraud Prevention Challenge organised by the Reserve Bank Innovation Hub (RBIH).",
-    ],
-    techStack: [
-      "Python",
-      "LightGBM",
-      "XGBoost",
-      "CatBoost",
-      "Pandas",
-      "Scikit-learn",
-    ],
-    githubUrl:
-      "https://github.com/aryangoel984/AML_Mule-Detection-System",
+    name: "Global Catalog Registry (ONDC)",
+    tagline: "Unified catalog registry for ONDC. 1st place at DebugOn.",
+    stack: ["Next.js", "PostgreSQL", "Prisma", "Redis"],
+    githubUrl: "https://github.com/aryangoel984/Global-Catalog-Registry-for-ONDC",
   },
   {
-    name: "Global Catalog Registry for ONDC",
-    description:
-      "Centralized catalog registry for the Open Network for Digital Commerce, replacing N×N catalog exchange complexity with a unified N+N architecture. Won 1st place at DebugOn (ONDC × BECon'25, IIT Delhi Tryst'25).",
-    highlights: [
-      "Built a centralized product catalog platform for the ONDC ecosystem, reducing catalog exchange complexity from N×N to N+N through a Global Catalog Registry.",
-      "Developed a full-stack application using Next.js, TypeScript, PostgreSQL, Prisma ORM, and Redis, enabling scalable catalog ingestion and retrieval.",
-      "Designed seller and buyer adaptor layers to transform heterogeneous catalog schemas into a unified data model, ensuring interoperability across platforms.",
-      "Implemented REST APIs for catalog creation, updates, deletion, and filtered search, with asynchronous processing for efficient bulk operations.",
-      "Created a merchant-friendly multi-step dashboard for catalog management with image uploads, validation, and a responsive UI for seamless user experience.",
-    ],
-    techStack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma ORM", "Redis"],
-    githubUrl:
-      "https://github.com/aryangoel984/Global-Catalog-Registry-for-ONDC",
+    name: "FraudGuard",
+    tagline: "Real-time fraud detection with a hybrid rules + ML engine. 2nd place at Execute 4.0.",
+    stack: ["Next.js", "FastAPI", "PostgreSQL", "scikit-learn"],
+    githubUrl: "https://github.com/aryangoel984/fraudguard",
+    liveUrl: "https://fraudguard-pearl.vercel.app/",
+  },
+  {
+    name: "MegaMart",
+    tagline: "E-commerce with pgvector semantic search and an LLM shopping assistant.",
+    stack: ["Next.js", "Node.js", "FastAPI", "pgvector"],
+    githubUrl: "https://github.com/aryangoel984/MegaMart",
+    liveUrl: "https://mega-mart-one.vercel.app/",
   },
 ];

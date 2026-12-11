@@ -1,65 +1,87 @@
-import type { OtherProject } from "@/data/projects";
-import TiltCard from "@/components/TiltCard";
+import type { Project } from "@/data/projects";
+import RichText from "@/components/RichText";
+import { ArrowUpRight, GithubIcon } from "@/components/Icons";
 
 export default function ProjectCard({
   project,
   index,
 }: {
-  project: OtherProject;
+  project: Project;
   index: number;
 }) {
   return (
-    <TiltCard
-      max={1.5}
-      className="mt-5 rounded-xl border border-border bg-card px-6 py-8 first:mt-0 sm:px-8"
-    >
-      <div className="grid sm:grid-cols-[4rem_1fr_auto] sm:gap-8">
-        <p className="mb-4 font-mono text-xs tracking-[0.16em] text-accent sm:mb-0 sm:pt-1">
-          {String(index).padStart(2, "0")}
-        </p>
-
-        <div className="min-w-0">
-          <h3 className="font-display text-xl font-medium tracking-tight text-foreground sm:text-2xl">
+    <article className="card flex h-full flex-col p-6">
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <p className="font-mono text-xs text-muted-2">
+            <span className="text-accent">{String(index).padStart(2, "0")}</span> · {project.date}
+          </p>
+          <h3 className="mt-2 text-xl font-semibold tracking-tight text-foreground">
             {project.name}
           </h3>
-          <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-muted sm:text-[0.95rem]">
-            {project.description}
-          </p>
-
-          {project.highlights && project.highlights.length > 0 && (
-            <ul className="mt-5 space-y-2.5 border-l-2 border-border pl-4">
-              {project.highlights.map((item) => (
-                <li
-                  key={item}
-                  className="text-sm leading-relaxed text-foreground/75 sm:text-[0.9rem]"
-                >
-                  {item}
-                </li>
-              ))}
-            </ul>
-          )}
-
-          <div className="mt-5 flex flex-wrap gap-2">
-            {project.techStack.map((tech) => (
-              <span
-                key={tech}
-                className="skill-tag inline-flex items-center rounded-md border border-border bg-surface px-2.5 py-1 text-xs font-medium text-foreground/80"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
         </div>
-
-        <a
-          href={project.githubUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-5 inline-flex shrink-0 items-start text-sm font-semibold text-accent transition-colors hover:text-accent-hover sm:mt-0.5"
-        >
-          View Code →
-        </a>
+        <div className="flex shrink-0 items-center gap-1">
+          <a
+            href={project.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${project.name} source on GitHub`}
+            className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted transition-colors hover:bg-background hover:text-foreground"
+          >
+            <GithubIcon />
+          </a>
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${project.name} live demo`}
+              className="inline-flex h-8 items-center gap-1 rounded-md px-2 font-mono text-xs text-muted transition-colors hover:bg-background hover:text-foreground"
+            >
+              live <ArrowUpRight className="h-3 w-3" />
+            </a>
+          )}
+        </div>
       </div>
-    </TiltCard>
+
+      <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{project.tagline}</p>
+
+      <dl className="mt-5 grid grid-cols-3 divide-x divide-border rounded-lg border border-border bg-background/60">
+        {project.metrics.map((m) => (
+          <div key={m.label} className="px-3 py-3">
+            <dd className="font-mono text-lg font-medium tracking-tight text-foreground">
+              {m.value}
+            </dd>
+            <dt className="mt-0.5 text-[0.7rem] leading-tight text-muted">{m.label}</dt>
+          </div>
+        ))}
+      </dl>
+
+      <details className="group mt-4">
+        <summary className="inline-flex cursor-pointer items-center gap-1.5 font-mono text-xs text-muted transition-colors hover:text-accent">
+          <span className="transition-transform group-open:rotate-90">›</span>
+          <span className="group-open:hidden">how it works</span>
+          <span className="hidden group-open:inline">hide details</span>
+        </summary>
+        <ul className="mt-3 space-y-2.5">
+          {project.bullets.map((b) => (
+            <li key={b} className="flex gap-2.5 text-sm leading-relaxed text-muted">
+              <span className="mt-[0.55rem] h-1 w-1 shrink-0 rounded-full bg-muted-2" />
+              <span>
+                <RichText text={b} />
+              </span>
+            </li>
+          ))}
+        </ul>
+      </details>
+
+      <div className="mt-auto flex flex-wrap gap-1.5 pt-5">
+        {project.stack.map((t) => (
+          <span key={t} className="chip">
+            {t}
+          </span>
+        ))}
+      </div>
+    </article>
   );
 }

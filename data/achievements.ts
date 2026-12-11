@@ -1,40 +1,44 @@
 export interface Achievement {
-  name: string;
-  result: string;
-  context: string;
+  rank: string;
+  title: string;
+  detail: string;
   date: string;
-  projectUrl?: string;
+  url?: string;
 }
 
 export const achievements: Achievement[] = [
   {
-    name: "DebugOn – ONDC × BECon'25 Hackathon",
-    result: "1st Position",
-    context: "Hosted by ONDC, organized by IIT Delhi at Tryst'25",
-    date: "February 2025",
-    projectUrl:
-      "https://github.com/aryangoel984/Global-Catalog-Registry-for-ONDC",
+    rank: "1st",
+    title: "DebugOn: ONDC × BECon'25 Hackathon",
+    detail: "Built an ONDC-compliant catalog registry for buyer–seller integration",
+    date: "Feb 2025",
+    url: "https://github.com/aryangoel984/Global-Catalog-Registry-for-ONDC",
   },
   {
-    name: "Execute 4.0 Hackathon",
-    result: "2nd Position",
-    context: "Organized by E-Cell DTU, sponsored by SabPaisa",
-    date: "March 2025",
-    projectUrl: "https://github.com/aryangoel984/fraudguard",
+    rank: "2nd",
+    title: "Execute 4.0 Hackathon: SabPaisa × E-Cell DTU",
+    detail: "Built a fraud detection platform for SabPaisa",
+    date: "Mar 2025",
+    url: "https://github.com/aryangoel984/fraudguard",
   },
   {
-    name: "National Fraud Prevention Challenge",
-    result: "Finalist, Top 12 of 600+ teams",
-    context: "Organized by RBIH (Reserve Bank Innovation Hub)",
-    date: "April 2026",
-    projectUrl:
-      "https://github.com/aryangoel984/AML_Mule-Detection-System",
+    rank: "Top 12",
+    title: "National Fraud Prevention Challenge: RBIH × IIT Delhi",
+    detail: "Mule detection model on 400M+ transactions",
+    date: "Apr 2026",
+    url: "https://github.com/aryangoel984/AML_Mule-Detection-System",
   },
   {
-    name: "Google Solution Challenge",
-    result: "Top 100 of 60,000+ registrations",
-    context: "Global competition by Google for Developers",
-    date: "June 2025",
-    projectUrl: "https://github.com/aryangoel984/google_solution_challenge",
+    rank: "Top 100",
+    title: "Google Solution Challenge",
+    detail: "Out of 60,000+ participants",
+    date: "Jun 2025",
+    url: "https://github.com/aryangoel984/google_solution_challenge",
+  },
+  {
+    rank: "98.5%ile",
+    title: "JEE Mains 2023",
+    detail: "AIR 16,943 among 11.6+ lakh candidates",
+    date: "2023",
   },
 ];

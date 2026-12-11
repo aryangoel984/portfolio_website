@@ -2,33 +2,33 @@ export interface ExperienceItem {
   company: string;
   role: string;
   duration: string;
-  type?: string;
+  location?: string;
+  /** Wrap key phrases in **double asterisks** to highlight them. */
   bullets: string[];
-  techStack?: string[];
+  techStack: string[];
 }
 
 export const experience: ExperienceItem[] = [
   {
     company: "AiRo Digital Labs",
     role: "Software Engineering Intern",
-    duration: "May 2026 – July 2026",
-    type: "Internship",
+    duration: "May 2026 – Jul 2026",
     bullets: [
-      "Contributed to the development of an AI-powered chatbot backend using Python, FastAPI, and LangGraph, working on a RAG (Retrieval Augmented Generation) pipeline that retrieves context from a knowledge base and generates accurate, context-aware responses using a large language model.",
-      "Worked on migrating the chatbot's LLM and embedding stack from Azure OpenAI to Amazon Bedrock, involving updates across the codebase and re-ingestion of knowledge base data to align with the updated embedding model.",
-      "Participated in the team's AWS deployment workflow, contributing to containerizing the application with Docker and supporting the deployment setup on ECS Fargate, S3, and CloudFront.",
-      "Implemented real-time response streaming using Server-Sent Events, refactoring pipeline components to async execution and updating the frontend chat widget to progressively render answers, reducing perceived response latency.",
-      "Diagnosed and resolved issues across query classification, response generation logic, and production configuration, improving overall system reliability and response accuracy.",
+      "Built a **RAG chatbot backend** (FastAPI, LangGraph) with query classification, intent routing and parallel retrieval across **2 Qdrant stores**.",
+      "Redesigned retrieval with **ReAct-based dynamic tool selection**, so the system picks retrieval tools based on query intent.",
+      "Re-architected the pipeline with **async execution and SSE streaming** for concurrent requests and faster perceived responses.",
+      "Migrated **Azure → AWS** (embeddings 384 → 1024 dims) and deployed on **ECS Fargate, S3 and CloudFront**.",
     ],
     techStack: [
       "Python",
       "FastAPI",
       "LangGraph",
-      "Amazon Bedrock",
-      "PostgreSQL",
+      "Qdrant",
+      "SSE",
       "Docker",
-      "AWS ECS",
-      "Next.js",
+      "AWS ECS Fargate",
+      "S3",
+      "CloudFront",
     ],
   },
 ];
